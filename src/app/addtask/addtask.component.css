@@ -1,0 +1,28 @@
+.addtask{
+    display:flex;
+    justify-items: flex-start;
+
+}
+.btn{
+    color:black;
+    background-color: white;
+    /* margin-left: 30px; */
+}
+.card-header{
+   
+    height:50px;
+    font-size: 20px;
+    width:100%;
+    text-align: center;
+    margin-top: auto;
+}
+.card-body{
+    border:2px solid black;
+    height:100px;
+    width:300px;
+}
+.hovering :hover{
+     transform: scale(1.05);
+     border: 2px solid black;
+    
+}

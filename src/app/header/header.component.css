@@ -1,0 +1,10 @@
+.container-fluid{
+    text-align: center;
+    font-size: larger;
+    color: black;
+    height:100px;
+    width:100%;
+
+    border-radius: 90px;
+    
+}

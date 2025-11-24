@@ -1,0 +1,125 @@
+<button type="button" class="btn btn-primary" style="margin-left: 1200px;">
+  Pending <span class="badge badge-light">{{c-completedcount()}}</span>
+</button>
+<br>
+<br>
+
+
+<div class="addtask shadow-none p-3 mb-5 bg-light rounded">
+    <input  class="btn btn-primary" type="text"  [(ngModel)]="task" placeholder="Enter task" data-toggle="tooltip" data-placement="top" title="Enter Task" style=" margin-left: 30px;" >
+<button class="btn btn-primary" type="submit" value="Submit" (click)="Onclick(task)"  data-toggle="tooltip" data-placement="top" title="Add Task" style=" margin-left: 30px;">Add Task</button>
+</div>
+<br>
+<br>
+
+
+<div class="card-header" *ngIf="c">
+    Tasks You added!!
+  </div>
+<!-- 
+<div class="card">
+  
+  <div class="card-body">
+    <div>
+    <div *ngFor="let s of tasks; index as i">
+    <li  *ngIf="!deleted[i]" > {{s|uppercase}}  
+        <h4>Created On : {{mytime|date:'short' }}</h4>
+        <input type="checkbox" [(ngModel)]="completed[i]">
+    <button  (click)="ondelete(s)">Delete</button>
+    </li>
+    
+
+    </div>
+    </div>
+    
+  </div>
+</div> -->
+<div *ngIf="c==0">OOPS!! ADD Something!!</div>
+ <div class="row shadow-none p-3 mb-5 bg-light rounded "  >
+   
+    <div   *ngFor="let s of tasks; index as i" class="shadow-none p-3 mb-5 bg-light rounded">
+
+    
+  <div class="col-sm-6 col-md-4 " *ngIf="!deleted[i]">
+    <div class="thumbnail" >
+    
+      <div class="caption"  >
+        <h4>{{s|uppercase}}  </h4>
+         <p>Created On : {{mytime|date:'short' }}</p>
+        <p>
+           <input  id="complete{{i}}" type="checkbox" [(ngModel)]="completed[i]" data-toggle="tooltip" data-placement="top" title="Mark as completed">
+        <label for="complete{{i}}">Completed</label> 
+        <a href="#" style="margin-left: 15px;"><button  (click)="ondelete(s)" data-toggle="tooltip" data-placement="top" title="Delete Task">Delete</button></a></p>
+
+        <!-- <p><a href="#" class="btn btn-primary" role="button">Button</a> <a href="#" class="btn btn-default" role="button">Button</a></p> -->
+      </div>
+      </div>
+    </div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- 
+
+<div class="container mt-3">
+  <div class="row">
+
+    <div class="col-md-4 mb-3" *ngFor="let s of tasks; index as i">
+      
+      <div class="card" *ngIf="!deleted[i]">
+        <div class="card-header text-center">
+          {{ s | uppercase }}
+        </div>
+
+        <div class="card-body">
+          
+          <p><strong>Created On:</strong> {{ mytime | date:'short' }}</p>
+
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <input type="checkbox" [(ngModel)]="completed[i]"> Completed
+            </div>
+
+            <button class="btn btn-danger btn-sm" (click)="ondelete(s)">
+              Delete
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+ -->
+
+
+
+<!-- <ul *ngFor="let s of tasks; index as i">
+    <li  *ngIf="!deleted[i]"> {{s|uppercase}}  <h4>Created On : {{mytime|date:'short' }}</h4><input type="checkbox" [(ngModel)]="completed[i]">
+    <button  (click)="ondelete(s)">Delete</button></li>
+    
+
+    </ul> -->
+
+<br>
+<br>
+<br>
+<button class="btn btn-primary"(click)="count()" style="text-align: center; margin-left: 600px;" data-toggle="tooltip" data-placement="top" title="Total num of  Tasks">Number of tasks in your list</button>
+<h3 *ngIf="countclicked" style="margin-left: 600px;"> {{c|filter}}</h3>
+<br>
+<br>
+<button class="btn btn-primary"(click)="completedcount()" style="text-align: center; margin-left: 600px;" data-toggle="tooltip" data-placement="top" title="Count of completed tasks">Number OF Completed tasks in your list</button>
+<h3 *ngIf="countcompleteclick" style="margin-left: 600px;"> {{completedcount()|filter}}</h3>
+
+
+
